@@ -126,6 +126,109 @@ a {
     opacity: .58;
 }
 
+.navbar-user-name {
+    align-self: center;
+    color: var(--pet-green-dark);
+    font-size: .82rem;
+    font-weight: 700;
+    max-width: 10rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.auth-section {
+    background:
+        radial-gradient(ellipse at 12% 20%, rgba(232, 240, 233, .9), transparent 28%),
+        linear-gradient(145deg, #fbfaf6 0%, #f3f6ef 100%);
+    min-height: calc(100vh - 12rem);
+    padding-block: clamp(3rem, 7vw, 6rem);
+}
+
+.auth-card {
+    background: #fff;
+    border: 1px solid var(--pet-line);
+    border-radius: 1.35rem;
+    box-shadow: 0 18px 55px rgba(25, 55, 39, .08);
+    margin-inline: auto;
+    max-width: 32rem;
+    padding: clamp(1.35rem, 4vw, 2.25rem);
+}
+
+.auth-card-wide {
+    max-width: 36rem;
+}
+
+.auth-icon {
+    align-items: center;
+    background: var(--pet-green-soft);
+    border-radius: 1rem;
+    color: var(--pet-green);
+    display: flex;
+    font-size: 1.35rem;
+    height: 3.25rem;
+    justify-content: center;
+    margin-bottom: 1rem;
+    width: 3.25rem;
+}
+
+.auth-title {
+    color: var(--pet-green-dark);
+    font-size: clamp(1.75rem, 4vw, 2.35rem);
+    font-weight: 760;
+    letter-spacing: -.05em;
+    margin-bottom: .45rem;
+}
+
+.auth-subtitle {
+    color: var(--pet-muted);
+    font-size: .9rem;
+    line-height: 1.65;
+    margin-bottom: 1.5rem;
+}
+
+.auth-form .form-label {
+    color: #45554a;
+    font-size: .82rem;
+    font-weight: 650;
+}
+
+.auth-form .form-control {
+    border-color: #e1e6df;
+    border-radius: .75rem;
+    min-height: 3rem;
+}
+
+.auth-form .form-control:focus {
+    border-color: #98b19d;
+    box-shadow: 0 0 0 .2rem rgba(23, 75, 55, .1);
+}
+
+.auth-error {
+    color: #b5473c;
+    font-size: .78rem;
+    margin-top: .35rem;
+}
+
+.auth-submit {
+    min-height: 3rem;
+    width: 100%;
+}
+
+.auth-check {
+    color: #66736a;
+    font-size: .82rem;
+}
+
+.auth-link {
+    color: var(--pet-green);
+    font-weight: 700;
+}
+
+.auth-link:hover {
+    color: var(--pet-orange);
+}
+
 .hero-section {
     background:
         radial-gradient(ellipse at 82% 18%, rgba(232, 240, 233, .75), transparent 34%),

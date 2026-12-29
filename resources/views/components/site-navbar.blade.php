@@ -35,8 +35,16 @@
             </ul>
 
             <div class="nav-auth-actions d-flex flex-wrap gap-2">
-                <button class="btn btn-pet-outline btn-auth-placeholder" type="button" disabled title="Login tersedia pada tahap autentikasi">Login</button>
-                <button class="btn btn-pet-primary btn-auth-placeholder" type="button" disabled title="Register tersedia pada tahap autentikasi">Register</button>
+                @guest
+                    <a class="btn btn-pet-outline btn-auth-placeholder" href="{{ route('login') }}">Login</a>
+                    <a class="btn btn-pet-primary btn-auth-placeholder" href="{{ route('register') }}">Register</a>
+                @else
+                    <span class="navbar-user-name">{{ auth()->user()->name }}</span>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button class="btn btn-pet-outline btn-auth-placeholder" type="submit">Logout</button>
+                    </form>
+                @endguest
             </div>
         </div>
     </div>
