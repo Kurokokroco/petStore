@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="34" y1="34" x2="606" y2="448" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F1E6"/>
+      <stop offset="1" stop-color="#E8F0E9"/>
+    </linearGradient>
+    <linearGradient id="pack" x1="232" y1="113" x2="418" y2="387" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFDF8"/>
+      <stop offset="1" stop-color="#E8E2D3"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" rx="28" fill="url(#bg)"/>
+  <circle cx="118" cy="104" r="34" fill="#E8D4B8" fill-opacity=".72"/>
+  <circle cx="526" cy="350" r="60" fill="#D7E5D8" fill-opacity=".8"/>
+  <path d="M251 101h138l18 42v199c0 15-12 27-27 27H260c-15 0-27-12-27-27V143l18-42Z" fill="url(#pack)" stroke="#D8D5C9" stroke-width="3"/>
+  <path d="M251 101h138l18 42H233l18-42Z" fill="#547C64"/>
+  <path d="M248 219h144v91c0 14-11 25-25 25h-94c-14 0-25-11-25-25v-91Z" fill="#174B37"/>
+  <path d="M320 168c-21-19-51-1-41 22 7 16 31 14 41 12 10 2 34 4 41-12 10-23-20-41-41-22Z" fill="#ED8452"/>
+  <ellipse cx="285" cy="159" rx="9" ry="12" transform="rotate(-25 285 159)" fill="#ED8452"/>
+  <ellipse cx="307" cy="148" rx="9" ry="12" transform="rotate(-8 307 148)" fill="#ED8452"/>
+  <ellipse cx="333" cy="148" rx="9" ry="12" transform="rotate(8 333 148)" fill="#ED8452"/>
+  <ellipse cx="355" cy="159" rx="9" ry="12" transform="rotate(25 355 159)" fill="#ED8452"/>
+  <path d="M276 253h87" stroke="#FFF7E9" stroke-width="8" stroke-linecap="round"/>
+  <path d="M290 273h59" stroke="#B9C9B9" stroke-width="6" stroke-linecap="round"/>
+  <path d="M214 370h212" stroke="#A8B9A8" stroke-width="8" stroke-linecap="round"/>
+  <path d="M195 370c0-7 6-13 13-13h224c7 0 13 6 13 13" stroke="#A8B9A8" stroke-width="5"/>
+  <path d="M150 301c-13-17-20-34-20-52m20 52c4-24 15-42 34-54m-34 54c-15-13-31-20-49-20" stroke="#809D7F" stroke-width="7" stroke-linecap="round"/>
+  <path d="M473 181c-9-14-13-28-12-42m12 42c7-17 17-28 33-34m-33 34c-12-8-25-12-39-10" stroke="#809D7F" stroke-width="7" stroke-linecap="round"/>
+</svg>
