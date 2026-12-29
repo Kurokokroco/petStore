@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Category;
 use App\Models\Product;
+use App\Models\User;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Tests\TestCase;
 
@@ -21,8 +22,10 @@ class ProductDetailsPageTest extends TestCase
             'price' => 85000,
             'stock' => 12,
         ]);
+        $user = User::factory()->create();
 
-        $this->get(route('products.show', ['product' => $product->slug]))
+        $this->actingAs($user)
+            ->get(route('products.show', ['product' => $product->slug]))
             ->assertOk()
             ->assertSeeText('Makanan Kucing Premium')
             ->assertSeeText('Nutrisi lengkap untuk kucing dewasa.')
@@ -30,8 +33,7 @@ class ProductDetailsPageTest extends TestCase
             ->assertSeeText('Kucing')
             ->assertSeeText('12 stok')
             ->assertSeeText('Jumlah')
-            ->assertSeeText('Tambah ke keranjang')
-            ->assertSee('disabled', false);
+            ->assertSeeText('Tambah ke keranjang');
     }
 
     public function test_product_name_and_description_are_escaped_in_detail_page(): void
@@ -56,8 +58,10 @@ class ProductDetailsPageTest extends TestCase
             'slug' => 'out-of-stock-product-detail',
             'stock' => 0,
         ]);
+        $user = User::factory()->create();
 
-        $response = $this->get(route('products.show', ['product' => $product->slug]));
+        $response = $this->actingAs($user)
+            ->get(route('products.show', ['product' => $product->slug]));
 
         $response->assertOk()
             ->assertSeeText('Stok habis')

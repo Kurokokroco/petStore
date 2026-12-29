@@ -8,6 +8,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
  * @property int $id
+ * @property int $cart_id
+ * @property int $product_id
+ * @property int $quantity
  */
 #[Fillable(['cart_id', 'product_id', 'quantity'])]
 class CartItem extends Model

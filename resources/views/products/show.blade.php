@@ -50,28 +50,40 @@
                         <p class="product-detail-description">{{ $product->description }}</p>
 
                         <div class="product-purchase-panel">
-                            <label class="form-label" for="productQuantity">Jumlah</label>
-                            <div class="d-flex flex-column flex-sm-row align-items-sm-end gap-3">
-                                <input
-                                    class="form-control product-quantity-input"
-                                    id="productQuantity"
-                                    type="number"
-                                    min="1"
-                                    max="{{ max(1, $product->stock) }}"
-                                    value="1"
-                                    aria-label="Jumlah produk"
-                                    @disabled($product->stock < 1)
-                                >
-                                <button
-                                    class="btn btn-pet-primary product-add-button"
-                                    type="button"
-                                    disabled
-                                    title="Fitur keranjang tersedia pada Tahap 6"
-                                >
-                                    Tambah ke keranjang
-                                </button>
-                            </div>
-                            <p class="product-cart-note">Fitur keranjang akan tersedia pada tahap berikutnya.</p>
+                            @auth
+                                <form method="POST" action="{{ route('cart.items.store') }}">
+                                    @csrf
+                                    <input type="hidden" name="product_id" value="{{ $product->id }}">
+                                    <label class="form-label" for="productQuantity">Jumlah</label>
+                                    <div class="d-flex flex-column flex-sm-row align-items-sm-end gap-3">
+                                        <input
+                                            class="form-control product-quantity-input"
+                                            id="productQuantity"
+                                            name="quantity"
+                                            type="number"
+                                            min="1"
+                                            max="{{ max(1, $product->stock) }}"
+                                            value="{{ old('quantity', 1) }}"
+                                            aria-label="Jumlah produk"
+                                            @disabled($product->stock < 1)
+                                        >
+                                        <button
+                                            class="btn btn-pet-primary product-add-button"
+                                            type="submit"
+                                            @disabled($product->stock < 1)
+                                        >
+                                            Tambah ke keranjang
+                                        </button>
+                                    </div>
+                                    @error('quantity')
+                                        <div class="auth-error mt-2">{{ $message }}</div>
+                                    @enderror
+                                </form>
+                            @else
+                                <a class="btn btn-pet-primary product-add-button" href="{{ route('login') }}">
+                                    Masuk untuk tambah ke keranjang
+                                </a>
+                            @endauth
                         </div>
                     </div>
                 </div>

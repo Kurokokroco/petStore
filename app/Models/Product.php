@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string $slug
  * @property string $price
  * @property bool $is_active
+ * @property int $stock
  */
 #[Fillable([
     'category_id',

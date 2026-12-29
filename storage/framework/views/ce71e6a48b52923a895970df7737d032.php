@@ -49,28 +49,47 @@
                         <p class="product-detail-description"><?php echo e($product->description); ?></p>
 
                         <div class="product-purchase-panel">
-                            <label class="form-label" for="productQuantity">Jumlah</label>
-                            <div class="d-flex flex-column flex-sm-row align-items-sm-end gap-3">
-                                <input
-                                    class="form-control product-quantity-input"
-                                    id="productQuantity"
-                                    type="number"
-                                    min="1"
-                                    max="<?php echo e(max(1, $product->stock)); ?>"
-                                    value="1"
-                                    aria-label="Jumlah produk"
-                                    <?php if($product->stock < 1): echo 'disabled'; endif; ?>
-                                >
-                                <button
-                                    class="btn btn-pet-primary product-add-button"
-                                    type="button"
-                                    disabled
-                                    title="Fitur keranjang tersedia pada Tahap 6"
-                                >
-                                    Tambah ke keranjang
-                                </button>
-                            </div>
-                            <p class="product-cart-note">Fitur keranjang akan tersedia pada tahap berikutnya.</p>
+                            <?php if(auth()->guard()->check()): ?>
+                                <form method="POST" action="<?php echo e(route('cart.items.store')); ?>">
+                                    <?php echo csrf_field(); ?>
+                                    <input type="hidden" name="product_id" value="<?php echo e($product->id); ?>">
+                                    <label class="form-label" for="productQuantity">Jumlah</label>
+                                    <div class="d-flex flex-column flex-sm-row align-items-sm-end gap-3">
+                                        <input
+                                            class="form-control product-quantity-input"
+                                            id="productQuantity"
+                                            name="quantity"
+                                            type="number"
+                                            min="1"
+                                            max="<?php echo e(max(1, $product->stock)); ?>"
+                                            value="<?php echo e(old('quantity', 1)); ?>"
+                                            aria-label="Jumlah produk"
+                                            <?php if($product->stock < 1): echo 'disabled'; endif; ?>
+                                        >
+                                        <button
+                                            class="btn btn-pet-primary product-add-button"
+                                            type="submit"
+                                            <?php if($product->stock < 1): echo 'disabled'; endif; ?>
+                                        >
+                                            Tambah ke keranjang
+                                        </button>
+                                    </div>
+                                    <?php $__errorArgs = ['quantity'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?>
+                                        <div class="auth-error mt-2"><?php echo e($message); ?></div>
+                                    <?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>
+                                </form>
+                            <?php else: ?>
+                                <a class="btn btn-pet-primary product-add-button" href="<?php echo e(route('login')); ?>">
+                                    Masuk untuk tambah ke keranjang
+                                </a>
+                            <?php endif; ?>
                         </div>
                     </div>
                 </div>

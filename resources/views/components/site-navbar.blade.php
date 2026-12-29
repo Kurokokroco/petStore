@@ -40,6 +40,7 @@
                     <a class="btn btn-pet-primary btn-auth-placeholder" href="{{ route('register') }}">Register</a>
                 @else
                     <span class="navbar-user-name">{{ auth()->user()->name }}</span>
+                    <a class="btn btn-pet-outline btn-auth-placeholder" href="{{ route('cart.index') }}">Keranjang</a>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button class="btn btn-pet-outline btn-auth-placeholder" type="submit">Logout</button>
