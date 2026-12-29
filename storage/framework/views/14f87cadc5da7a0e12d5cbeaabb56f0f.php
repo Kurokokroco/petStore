@@ -102,9 +102,9 @@
                                 <span>Total</span>
                                 <strong>Rp<?php echo e(number_format($total, 0, ',', '.')); ?></strong>
                             </div>
-                            <button class="btn btn-pet-primary cart-checkout-button" type="button" disabled title="Checkout tersedia pada Tahap 7">
+                            <a class="btn btn-pet-primary cart-checkout-button" href="<?php echo e(route('checkout.index')); ?>">
                                 Lanjut ke checkout
-                            </button>
+                            </a>
                         </aside>
                     </div>
                 </div>

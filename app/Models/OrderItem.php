@@ -8,6 +8,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
  * @property int $id
+ * @property int $order_id
+ * @property int|null $product_id
+ * @property string $product_name
+ * @property int $quantity
+ * @property string $unit_price
+ * @property string $line_total
  */
 #[Fillable(['order_id', 'product_id', 'product_name', 'quantity', 'unit_price', 'line_total'])]
 class OrderItem extends Model
