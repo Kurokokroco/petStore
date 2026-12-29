@@ -74,7 +74,7 @@
                             default => '#f3edf7',
                         };
                     @endphp
-                    <a class="category-card" href="#products" style="--category-bg: {{ $categoryBackground }}">
+                    <a class="category-card" href="{{ route('categories.show', ['category' => $category->slug]) }}" style="--category-bg: {{ $categoryBackground }}">
                         <span class="category-emoji" aria-hidden="true">{{ $categoryEmoji }}</span>
                         <strong>{{ $category->name }}</strong>
                         <small>Jelajahi pilihan</small>
@@ -94,7 +94,7 @@
                     <h2 class="section-title">Temukan yang terbaru</h2>
                     <p class="section-subtitle">Pilihan baru yang siap menemani rutinitas harian sahabatmu.</p>
                 </div>
-                <a class="section-link" href="#products">Lihat pilihan terbaru <span aria-hidden="true">&rarr;</span></a>
+                <a class="section-link" href="{{ route('products.index') }}">Lihat pilihan terbaru <span aria-hidden="true">&rarr;</span></a>
             </div>
 
             <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
@@ -119,7 +119,7 @@
                     <h2 class="section-title">Pilihan yang paling disayang</h2>
                     <p class="section-subtitle">Produk favorit untuk membantu membuat hari mereka lebih nyaman.</p>
                 </div>
-                <a class="section-link" href="#bestsellers">Lihat favorit <span aria-hidden="true">&rarr;</span></a>
+                <a class="section-link" href="{{ route('products.index') }}">Lihat favorit <span aria-hidden="true">&rarr;</span></a>
             </div>
 
             <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">

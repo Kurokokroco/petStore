@@ -10,6 +10,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * @property int $id
+ * @property string $slug
+ * @property bool $is_active
  */
 #[Fillable(['name', 'slug', 'description', 'image_path', 'is_active'])]
 class Category extends Model

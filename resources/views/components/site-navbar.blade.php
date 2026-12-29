@@ -28,7 +28,7 @@
         <div class="collapse navbar-collapse" id="storeNavigation">
             <ul class="navbar-nav mx-auto align-items-lg-center">
                 <li class="nav-item"><a class="nav-link" href="{{ route('home') }}#top">Home</a></li>
-                <li class="nav-item"><a class="nav-link" href="{{ route('home') }}#products">Products</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ route('products.index') }}">Products</a></li>
                 <li class="nav-item"><a class="nav-link" href="{{ route('home') }}#categories">Categories</a></li>
                 <li class="nav-item"><a class="nav-link" href="{{ route('home') }}#about">About</a></li>
                 <li class="nav-item"><a class="nav-link" href="{{ route('home') }}#contact">Contact</a></li>

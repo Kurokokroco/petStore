@@ -22,7 +22,7 @@
             <div class="col-6 col-lg-2">
                 <h2 class="footer-heading">Jelajahi</h2>
                 <a class="footer-link" href="{{ route('home') }}#categories">Kategori</a>
-                <a class="footer-link" href="{{ route('home') }}#products">Produk terbaru</a>
+                <a class="footer-link" href="{{ route('products.index') }}">Semua produk</a>
                 <a class="footer-link" href="{{ route('home') }}#bestsellers">Terlaris</a>
             </div>
 
