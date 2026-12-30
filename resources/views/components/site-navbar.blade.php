@@ -40,6 +40,9 @@
                     <a class="btn btn-pet-primary btn-auth-placeholder" href="{{ route('register') }}">Register</a>
                 @else
                     <span class="navbar-user-name">{{ auth()->user()->name }}</span>
+                    @if (auth()->user()->is_admin)
+                        <a class="btn btn-pet-outline btn-auth-placeholder" href="{{ route('admin.dashboard') }}">Admin</a>
+                    @endif
                     <a class="btn btn-pet-outline btn-auth-placeholder" href="{{ route('account.dashboard') }}">Akun</a>
                     <a class="btn btn-pet-outline btn-auth-placeholder" href="{{ route('cart.index') }}">Keranjang</a>
                     <form method="POST" action="{{ route('logout') }}">

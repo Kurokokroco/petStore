@@ -18,6 +18,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string $price
  * @property bool $is_active
  * @property int $stock
+ * @property string|null $image_path
  */
 #[Fillable([
     'category_id',

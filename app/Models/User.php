@@ -19,7 +19,7 @@ use Illuminate\Notifications\Notifiable;
  * @property string $password
  * @property bool $is_admin
  */
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['name', 'email', 'password', 'is_admin'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
