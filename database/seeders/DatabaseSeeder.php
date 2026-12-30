@@ -16,6 +16,8 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $this->call(AdminUserSeeder::class);
+
         $categoryData = [
             ['name' => 'Anjing', 'slug' => 'anjing', 'description' => 'Makanan dan perlengkapan untuk anjing.'],
             ['name' => 'Kucing', 'slug' => 'kucing', 'description' => 'Makanan dan perlengkapan untuk kucing.'],

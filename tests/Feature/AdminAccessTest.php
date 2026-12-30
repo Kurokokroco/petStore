@@ -3,12 +3,28 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use Database\Seeders\AdminUserSeeder;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
+use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 class AdminAccessTest extends TestCase
 {
     use LazilyRefreshDatabase;
+
+    public function test_admin_seeder_creates_one_hashed_admin_account_idempotently(): void
+    {
+        $this->seed(AdminUserSeeder::class);
+        $this->seed(AdminUserSeeder::class);
+
+        $admins = User::query()
+            ->where('email', 'admin@petstore.test')
+            ->where('is_admin', true)
+            ->get();
+
+        $this->assertCount(1, $admins);
+        $this->assertTrue(Hash::check('Admin123!', $admins->sole()->password));
+    }
 
     public function test_guest_is_redirected_to_login_when_opening_admin(): void
     {
