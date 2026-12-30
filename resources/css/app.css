@@ -2272,10 +2272,297 @@ a {
     }
 }
 
+/* Motion system */
+.store-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    transition:
+        background-color 280ms ease,
+        box-shadow 280ms ease,
+        border-color 280ms ease,
+        padding 280ms ease;
+}
+
+.store-nav.is-scrolled {
+    background: rgba(255, 255, 255, .98);
+    box-shadow: 0 10px 34px rgba(16, 58, 43, .08);
+}
+
+.navbar-nav .nav-link {
+    position: relative;
+}
+
+.navbar-nav .nav-link::after {
+    background: var(--pet-green);
+    bottom: .35rem;
+    content: '';
+    height: 2px;
+    left: 50%;
+    position: absolute;
+    transform: translateX(-50%) scaleX(0);
+    transform-origin: center;
+    transition: transform 220ms cubic-bezier(.22, 1, .36, 1);
+    width: calc(100% - 1.6rem);
+}
+
+.navbar-nav .nav-link:hover::after,
+.navbar-nav .nav-link:focus::after {
+    transform: translateX(-50%) scaleX(1);
+}
+
+.navbar-collapse {
+    transition:
+        opacity 260ms ease,
+        transform 260ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.navbar-collapse.collapsing {
+    opacity: .65;
+}
+
+.navbar-collapse.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.motion-ready body {
+    opacity: 0;
+    transition: opacity 280ms ease;
+}
+
+.motion-ready body.page-ready {
+    opacity: 1;
+}
+
+.motion-ready body.page-leaving {
+    opacity: .76;
+    transform: scale(.997);
+    transition:
+        opacity 180ms ease,
+        transform 180ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.hero-copy {
+    animation: hero-copy-enter 680ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.hero-art {
+    animation: pet-float 5.2s ease-in-out 700ms infinite;
+    transform-origin: center bottom;
+}
+
+.hero-floating-card {
+    animation: floating-card-enter 520ms cubic-bezier(.22, 1, .36, 1) 420ms both;
+}
+
+.hero-floating-card-two {
+    animation-delay: 560ms;
+}
+
+@keyframes hero-copy-enter {
+    from {
+        opacity: 0;
+        transform: translateY(26px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pet-float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes floating-card-enter {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.motion-ready [data-reveal] {
+    opacity: 0;
+    transition:
+        opacity 580ms cubic-bezier(.22, 1, .36, 1),
+        transform 580ms cubic-bezier(.22, 1, .36, 1);
+    will-change: opacity, transform;
+}
+
+.motion-ready [data-reveal="up"] {
+    transform: translateY(22px);
+}
+
+.motion-ready [data-reveal="left"] {
+    transform: translateX(-22px);
+}
+
+.motion-ready [data-reveal="right"] {
+    transform: translateX(22px);
+}
+
+.motion-ready [data-reveal].is-visible {
+    opacity: 1;
+    transform: translate(0, 0);
+    will-change: auto;
+}
+
+.btn-pet-primary,
+.btn-pet-outline,
+.btn,
+.category-card,
+.product-card,
+.auth-card,
+.cart-item,
+.checkout-panel,
+.checkout-summary,
+.admin-panel,
+.admin-stat-card {
+    transition:
+        background-color 220ms ease,
+        border-color 220ms ease,
+        box-shadow 260ms cubic-bezier(.22, 1, .36, 1),
+        color 220ms ease,
+        transform 260ms cubic-bezier(.22, 1, .36, 1),
+        opacity 220ms ease;
+}
+
+.btn-pet-primary:active,
+.btn-pet-outline:active,
+.btn:active {
+    transform: scale(.97);
+}
+
+.btn.is-loading,
+.btn.is-loading:disabled {
+    cursor: wait;
+    opacity: .78;
+    pointer-events: none;
+}
+
+.btn.is-loading::after {
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    content: '';
+    display: inline-block;
+    height: .85rem;
+    margin-left: .55rem;
+    vertical-align: -.12rem;
+    width: .85rem;
+    animation: button-spin 620ms linear infinite;
+}
+
+@keyframes button-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.category-card,
+.product-card-link,
+.product-card,
+.testimonial-card,
+.benefit-card,
+.account-stat-card,
+.admin-stat-card {
+    backface-visibility: hidden;
+}
+
+.product-card-link {
+    transition: transform 260ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.product-card-link:hover,
+.product-card-link:focus {
+    transform: translateY(-3px);
+}
+
+.product-card-link:hover .product-image,
+.product-card-link:focus .product-image {
+    transform: scale(1.035);
+}
+
+.category-card:hover {
+    transform: translateY(-4px);
+}
+
+.cart-item.is-updating {
+    background: #f7faf6;
+    box-shadow: 0 12px 32px rgba(23, 75, 55, .08);
+    transform: scale(.995);
+}
+
+.cart-item.is-removing {
+    opacity: 0;
+    transform: translateX(24px) scale(.985);
+}
+
+.cart-update-form,
+.cart-remove-button,
+.cart-quantity-input {
+    transition:
+        opacity 220ms ease,
+        transform 220ms cubic-bezier(.22, 1, .36, 1),
+        border-color 220ms ease,
+        box-shadow 220ms ease;
+}
+
+.cart-quantity-input:focus {
+    border-color: #98b19d;
+    box-shadow: 0 0 0 .2rem rgba(23, 75, 55, .1);
+}
+
+.cart-remove-button:active,
+.cart-update-button:active {
+    transform: scale(.96);
+}
+
+.payment-option {
+    transition:
+        background-color 220ms ease,
+        border-color 220ms ease,
+        transform 220ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.payment-option:active {
+    transform: scale(.99);
+}
+
+.account-menu a,
+.admin-nav a,
+.admin-sidebar-footer a,
+.admin-sidebar-footer button,
+.footer-link,
+.section-link,
+.catalog-breadcrumb a,
+.product-detail-category {
+    transition:
+        color 220ms ease,
+        background-color 220ms ease,
+        transform 220ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.admin-sidebar {
+    transition: transform 300ms cubic-bezier(.22, 1, .36, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
         scroll-behavior: auto !important;
         transition-duration: .01ms !important;
     }
