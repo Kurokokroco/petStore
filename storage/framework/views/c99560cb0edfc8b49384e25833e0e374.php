@@ -40,6 +40,7 @@
                     <a class="btn btn-pet-primary btn-auth-placeholder" href="<?php echo e(route('register')); ?>">Register</a>
                 <?php else: ?>
                     <span class="navbar-user-name"><?php echo e(auth()->user()->name); ?></span>
+                    <a class="btn btn-pet-outline btn-auth-placeholder" href="<?php echo e(route('account.dashboard')); ?>">Akun</a>
                     <a class="btn btn-pet-outline btn-auth-placeholder" href="<?php echo e(route('cart.index')); ?>">Keranjang</a>
                     <form method="POST" action="<?php echo e(route('logout')); ?>">
                         <?php echo csrf_field(); ?>

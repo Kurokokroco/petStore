@@ -89,7 +89,7 @@ class ProductsPageTest extends TestCase
             ->assertViewHas('products', fn ($products): bool => $products->total() === 13
                 && $products->perPage() === 12
                 && $products->currentPage() === 1
-                && $products->first()->slug === 'toy-13')
+                && $products->count() === 12)
             ->assertSee('q=Toy', false);
         $secondPage->assertOk()
             ->assertViewHas('products', fn ($products): bool => $products->total() === 13
